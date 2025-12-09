@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIMATION - Welcome to the Future</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Orbitron', 'Arial Black', sans-serif;
+            position: relative;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #000, #1a0033, #000, #330033);
+            background-size: 400% 400%;
+            animation: bgShift 8s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Grid overlay */
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main title */
+        .main-title {
+            font-size: 120px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 20px;
+            margin-bottom: 30px;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 0 40px #00ffff,
+                0 0 70px #00ffff;
+            animation: titlePulse 2s ease-in-out infinite, titleGlow 3s ease-in-out infinite;
+            color: #00ffff;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 70px #00ffff;
+            }
+            50% { 
+                text-shadow: 
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 50px #00ffff,
+                    0 0 80px #00ffff,
+                    0 0 100px #00ffff;
+            }
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 32px;
+            color: #ff00ff;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 50px;
+            animation: subtitleBlink 1.5s step-end infinite;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff;
+        }
+
+        @keyframes subtitleBlink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        /* Animated text banner */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            position: absolute;
+            top: 20px;
+            z-index: 20;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            font-size: 24px;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Rotating elements */
+        .rotating-box {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 5px solid #00ff00;
+            top: 10%;
+            left: 10%;
+            animation: rotate 4s linear infinite;
+            box-shadow: 
+                0 0 20px #00ff00,
+                inset 0 0 20px #00ff00;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .rotating-box2 {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 5px solid #ff00ff;
+            bottom: 10%;
+            right: 10%;
+            animation: rotateReverse 3s linear infinite;
+            box-shadow: 
+                0 0 20px #ff00ff,
+                inset 0 0 20px #ff00ff;
+        }
+
+        @keyframes rotateReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #00ffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ffff;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) {
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            left: 40%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(3) {
+            left: 60%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(4) {
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(50vh) scale(1);
+            }
+        }
+
+        /* Rainbow text effect */
+        .rainbow-text {
+            font-size: 48px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 40px;
+            background: linear-gradient(
+                90deg,
+                #ff0000,
+                #ff7f00,
+                #ffff00,
+                #00ff00,
+                #0000ff,
+                #4b0082,
+                #9400d3,
+                #ff0000
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s linear infinite;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Blinking cursor */
+        .cursor {
+            display: inline-block;
+            width: 20px;
+            height: 60px;
+            background: #00ffff;
+            margin-left: 10px;
+            animation: blink 1s step-end infinite;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Animated border */
+        .border-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            background: linear-gradient(#000, #000) padding-box,
+                        linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ff00, #00ffff) border-box;
+            background-size: 200% 200%;
+            animation: borderRotate 4s linear infinite;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes borderRotate {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 200%; }
+        }
+
+        /* Retro button */
+        .enter-button {
+            margin-top: 60px;
+            padding: 20px 60px;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: 3px solid #fff;
+            color: #000;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: buttonPulse 2s ease-in-out infinite;
+            box-shadow: 
+                0 0 20px #ff00ff,
+                0 0 40px #00ffff,
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .enter-button:hover {
+            animation: buttonShake 0.5s ease-in-out infinite;
+            transform: scale(1.1);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 20px #ff00ff,
+                    0 0 40px #00ffff,
+                    inset 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 30px #ff00ff,
+                    0 0 60px #00ffff,
+                    0 0 80px #ff00ff,
+                    inset 0 0 30px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        @keyframes buttonShake {
+            0%, 100% { transform: translateX(0) scale(1.1); }
+            25% { transform: translateX(-5px) scale(1.1); }
+            75% { transform: translateX(5px) scale(1.1); }
+        }
+
+        .enter-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .enter-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Starfield effect */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Scanline effect */
+        .scanlines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 255, 0.03) 2px,
+                rgba(0, 255, 255, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 15;
+            animation: scanlineMove 8s linear infinite;
+        }
+
+        @keyframes scanlineMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(20px); }
+        }
+
+        /* Retro logo effect */
+        .logo-container {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+        }
+
+        .logo-text {
+            font-size: 36px;
+            color: #ffff00;
+            text-shadow: 
+                0 0 10px #ffff00,
+                0 0 20px #ffff00,
+                3px 3px 0 #ff00ff;
+            animation: logoBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes logoBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+    <div class="border-animation"></div>
+    <div class="scanlines"></div>
+
+    <!-- Marquee banner -->
+    <div class="marquee-container">
+        <div class="marquee">
+            ⚡ WELCOME TO THE FUTURE ⚡ ANIMATION ⚡ WELCOME TO THE FUTURE ⚡ ANIMATION ⚡ WELCOME TO THE FUTURE ⚡ ANIMATION ⚡
+        </div>
+    </div>
+
+    <!-- Rotating decorative elements -->
+    <div class="rotating-box"></div>
+    <div class="rotating-box2"></div>
+
+    <!-- Floating particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- Stars -->
+    <div class="star" style="top: 15%; left: 25%; animation-delay: 0s;"></div>
+    <div class="star" style="top: 25%; left: 75%; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 35%; left: 50%; animation-delay: 1s;"></div>
+    <div class="star" style="top: 65%; left: 20%; animation-delay: 1.5s;"></div>
+    <div class="star" style="top: 75%; left: 80%; animation-delay: 2s;"></div>
+    <div class="star" style="top: 85%; left: 45%; animation-delay: 2.5s;"></div>
+
+    <!-- Logo -->
+    <div class="logo-container">
+        <div class="logo-text">★ ANIMATION ★</div>
+    </div>
+
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="main-title">
+            ANIMATION<span class="cursor"></span>
+        </h1>
+        <div class="subtitle">Enter the Digital Realm</div>
+        <div class="rainbow-text">Experience the Future</div>
+        <button class="enter-button" onclick="enterSite()">ENTER</button>
+    </div>
+
+    <script>
+        // Create more stars dynamically
+        function createStars() {
+            const starsContainer = document.body;
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create more particles
+        function createParticles() {
+            const particlesContainer = document.body;
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Enter button function
+        function enterSite() {
+            const button = document.querySelector('.enter-button');
+            button.textContent = 'LOADING...';
+            button.style.animation = 'buttonPulse 0.5s ease-in-out infinite';
+            
+            // Add flash effect
+            const flash = document.createElement('div');
+            flash.style.position = 'fixed';
+            flash.style.top = '0';
+            flash.style.left = '0';
+            flash.style.width = '100%';
+            flash.style.height = '100%';
+            flash.style.background = '#fff';
+            flash.style.zIndex = '9999';
+            flash.style.opacity = '0';
+            flash.style.animation = 'flash 0.3s ease-in-out';
+            document.body.appendChild(flash);
+            
+            setTimeout(() => {
+                flash.remove();
+                button.textContent = 'ENTER';
+                button.style.animation = 'buttonPulse 2s ease-in-out infinite';
+            }, 300);
+        }
+
+        // Add flash animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes flash {
+                0%, 100% { opacity: 0; }
+                50% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        createStars();
+        createParticles();
+
+        // Add random color shifts to rotating boxes
+        setInterval(() => {
+            const boxes = document.querySelectorAll('.rotating-box, .rotating-box2');
+            boxes.forEach(box => {
+                const colors = ['#00ff00', '#ff00ff', '#00ffff', '#ffff00', '#ff0000'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                box.style.borderColor = randomColor;
+                box.style.boxShadow = `0 0 20px ${randomColor}, inset 0 0 20px ${randomColor}`;
+            });
+        }, 2000);
+    </script>
+</body>
+</html>
